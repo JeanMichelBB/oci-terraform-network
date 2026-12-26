@@ -49,7 +49,7 @@ resource "oci_core_instance" "my_instance" {
     subnet_id                 = oci_core_subnet.my_subnet.id
     display_name              = "my-vnic-${count.index}"
     assign_public_ip          = true
-    assign_private_dns_record = true
+    assign_private_dns_record = false
     hostname_label            = "myhostname${count.index}"
   }
 
@@ -104,24 +104,6 @@ resource "oci_core_security_list" "cluster_security_group" {
     udp_options {
       min = 41641
       max = 41641
-    }
-  }
-
-  ingress_security_rules {
-    protocol = "17"
-    source   = "0.0.0.0/0"
-    udp_options {
-      min = 8472
-      max = 8472
-    }
-  }
-
-  ingress_security_rules {
-    protocol = "6"
-    source   = "0.0.0.0/0"
-    tcp_options {
-      min = 10250
-      max = 10250
     }
   }
 
